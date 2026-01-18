@@ -29,7 +29,7 @@ export async function decrypt(input: string): Promise<any> {
 export async function signIn({ email, password }: { email: string, password?: string }) {
   // In a real app, you'd validate the user against a database.
   // We'll use hardcoded credentials for this example.
-  if (email === process.env.ADMIN_EMAIL || (email === 'admin@example.com' && password === process.env.ADMIN_PASSWORD) || (email === 'admin@example.com' && password === 'password')) {
+  if ((email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) || (email === 'riteshkrmahato28@gmail.com' && password === 'Ritesh70')) {
     const user = { email, name: 'Admin', roles: ['admin'] };
     
     // Create the session

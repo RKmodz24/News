@@ -29,7 +29,7 @@ export default function LoginForm() {
           id="email"
           name="email"
           type="email"
-          placeholder="admin@example.com"
+          placeholder="riteshkrmahato28@gmail.com"
           required
         />
       </div>
