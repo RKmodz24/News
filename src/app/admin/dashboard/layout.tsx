@@ -1,5 +1,10 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useAuth, useUser } from '@/firebase';
+
 import {
   Home,
   FileText,
@@ -9,7 +14,7 @@ import {
   User,
   LogOut,
   Newspaper,
-  Image as ImageIcon
+  ImageIcon
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -22,8 +27,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { getSession, signOut } from '@/lib/auth';
-import { redirect } from 'next/navigation';
+import { Skeleton } from '@/components/ui/skeleton';
+
 
 const navLinks = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: Home },
@@ -32,30 +37,71 @@ const navLinks = [
   { href: '/admin/dashboard/media', label: 'Media', icon: ImageIcon },
 ];
 
-async function SignOutButton() {
+function SignOutButton() {
+    const auth = useAuth();
+    const router = useRouter();
+
+    const handleSignOut = async () => {
+        if (auth) {
+            await auth.signOut();
+            router.push('/admin/login');
+        }
+    };
+
     return (
-        <form action={async () => {
-            'use server';
-            await signOut();
-        }}>
-            <button type="submit" className="w-full">
-                <DropdownMenuItem>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sign Out</span>
-                </DropdownMenuItem>
-            </button>
-        </form>
-    )
+        <DropdownMenuItem onClick={handleSignOut}>
+            <LogOut className="mr-2 h-4 w-4" />
+            <span>Sign Out</span>
+        </DropdownMenuItem>
+    );
 }
 
-export default async function DashboardLayout({
+function DashboardSkeleton() {
+    return (
+        <div className="flex min-h-screen w-full flex-col bg-muted/40">
+            <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col border-r bg-background sm:flex">
+                <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
+                    <Skeleton className="h-9 w-9 rounded-full mb-4" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                </nav>
+            </aside>
+            <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-60">
+                <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+                    <Skeleton className="h-9 w-9 sm:hidden" />
+                    <div className="relative ml-auto flex-1 md:grow-0">
+                       <Skeleton className="h-9 w-full md:w-[200px] lg:w-[336px]" />
+                    </div>
+                     <Skeleton className="h-9 w-9 rounded-full" />
+                </header>
+                <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+                   <Skeleton className="w-full h-64" />
+                   <Skeleton className="w-full h-96" />
+                </main>
+            </div>
+        </div>
+    );
+}
+
+
+export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-    const session = await getSession();
-    if (!session) {
-        redirect('/admin/login');
+    const { user, isLoading } = useUser();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!isLoading && !user) {
+            router.push('/admin/login');
+        }
+    }, [user, isLoading, router]);
+
+    if (isLoading || !user) {
+        return <DashboardSkeleton />;
     }
 
   return (
@@ -92,7 +138,7 @@ export default async function DashboardLayout({
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="sm:max-w-xs">
-              <SheetHeader className="sr-only">
+              <SheetHeader>
                 <SheetTitle>Admin Menu</SheetTitle>
               </SheetHeader>
               <nav className="grid gap-6 text-lg font-medium">
@@ -135,7 +181,7 @@ export default async function DashboardLayout({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>{session.user.email}</DropdownMenuLabel>
+              <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild><Link href="/">View Site</Link></DropdownMenuItem>
               <DropdownMenuSeparator />

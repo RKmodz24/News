@@ -3,7 +3,6 @@
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { signIn, signOut } from '@/lib/auth';
 import { 
   createPost as dbCreatePost,
   updatePost as dbUpdatePost,
@@ -12,29 +11,6 @@ import {
   updateCategory as dbUpdateCategory,
   deleteCategory as dbDeleteCategory
 } from '@/lib/data';
-
-// Authentication Actions
-const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
-});
-
-export async function authenticate(prevState: string | undefined, formData: FormData) {
-  try {
-    const { email, password } = loginSchema.parse(Object.fromEntries(formData));
-    await signIn({ email, password });
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('Invalid credentials')) {
-      return 'Invalid credentials.';
-    }
-    return 'Something went wrong.';
-  }
-  redirect('/admin/dashboard');
-}
-
-export async function handleSignOut() {
-  await signOut();
-}
 
 // Contact Form Action
 const contactSchema = z.object({

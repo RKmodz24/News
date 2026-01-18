@@ -1,16 +1,21 @@
 'use client';
 
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { authenticate } from '@/lib/actions';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/firebase';
+import { 
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence
+} from 'firebase/auth';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, LogIn } from 'lucide-react';
 
-function LoginButton() {
-  const { pending } = useFormStatus();
+function LoginButton({ pending }: { pending: boolean }) {
   return (
     <Button type="submit" className="w-full" aria-disabled={pending}>
       <LogIn className="mr-2 h-4 w-4" />
@@ -20,10 +25,47 @@ function LoginButton() {
 }
 
 export default function LoginForm() {
-  const [errorMessage, dispatch] = useActionState(authenticate, undefined);
+  const auth = useAuth();
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!auth) {
+      setErrorMessage("Authentication service is not available.");
+      return;
+    }
+    setIsSubmitting(true);
+    setErrorMessage(undefined);
+
+    try {
+      await setPersistence(auth, browserLocalPersistence);
+      await signInWithEmailAndPassword(auth, email, password);
+      router.push('/admin/dashboard');
+    } catch (error: any) {
+      console.error(error);
+      switch (error.code) {
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+        case 'auth/invalid-credential':
+          setErrorMessage('Invalid email or password.');
+          break;
+        case 'auth/invalid-email':
+          setErrorMessage('Please enter a valid email address.');
+          break;
+        default:
+          setErrorMessage('An unexpected error occurred. Please try again.');
+          break;
+      }
+      setIsSubmitting(false);
+    }
+  };
 
   return (
-    <form action={dispatch} className="space-y-6">
+    <form onSubmit={handleLogin} className="space-y-6">
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input
@@ -32,14 +74,23 @@ export default function LoginForm() {
           type="email"
           placeholder="riteshkrmahato28@gmail.com"
           required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" required />
+        <Input 
+          id="password" 
+          name="password" 
+          type="password" 
+          required 
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
       </div>
       <div>
-        <LoginButton />
+        <LoginButton pending={isSubmitting} />
       </div>
       {errorMessage && (
         <Alert variant="destructive">
