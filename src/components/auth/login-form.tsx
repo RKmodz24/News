@@ -46,20 +46,28 @@ export default function LoginForm() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/admin/dashboard');
     } catch (error: any) {
-      console.error(error);
-      switch (error.code) {
-        case 'auth/user-not-found':
-        case 'auth/wrong-password':
-        case 'auth/invalid-credential':
-          setErrorMessage('Invalid email or password.');
-          break;
-        case 'auth/invalid-email':
-          setErrorMessage('Please enter a valid email address.');
-          break;
-        default:
-          setErrorMessage('An unexpected error occurred. Please try again.');
-          break;
+      console.error("Login Error Object:", error);
+      let message = 'An unexpected error occurred. Please try again.';
+      if (error && typeof error.code === 'string') {
+          switch (error.code) {
+            case 'auth/user-not-found':
+            case 'auth/wrong-password':
+            case 'auth/invalid-credential':
+              message = 'Invalid email or password.';
+              break;
+            case 'auth/invalid-email':
+              message = 'Please enter a valid email address.';
+              break;
+            case 'auth/api-key-not-valid':
+                message = 'Firebase API Key is invalid. The application is not configured correctly.';
+                break;
+            default:
+              // Use the error message from Firebase if available
+              message = error.message || message;
+              break;
+          }
       }
+      setErrorMessage(message);
       setIsSubmitting(false);
     }
   };
@@ -72,7 +80,7 @@ export default function LoginForm() {
           id="email"
           name="email"
           type="email"
-          placeholder="admin@example.com"
+          placeholder="your@email.com"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
