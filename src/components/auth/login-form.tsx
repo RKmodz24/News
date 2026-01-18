@@ -8,6 +8,7 @@ import {
   setPersistence,
   browserLocalPersistence
 } from 'firebase/auth';
+import { firebaseConfig } from '@/firebase/config';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,6 +35,12 @@ export default function LoginForm() {
 
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (firebaseConfig.apiKey.startsWith("REPLACE_WITH_")) {
+        setErrorMessage("Firebase is not configured. Please add your Firebase project configuration to src/firebase/config.ts");
+        return;
+    }
+
     if (!auth) {
       setErrorMessage("Authentication service is not available.");
       return;
@@ -59,7 +66,7 @@ export default function LoginForm() {
               message = 'Please enter a valid email address.';
               break;
             case 'auth/api-key-not-valid':
-                message = 'Firebase API Key is invalid. The application is not configured correctly.';
+                message = 'Firebase API Key is invalid. Please check the configuration in src/firebase/config.ts.';
                 break;
             default:
               // Use the error message from Firebase if available
