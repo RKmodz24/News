@@ -8,7 +8,8 @@ import {
   Search,
   User,
   LogOut,
-  Newspaper
+  Newspaper,
+  Image as ImageIcon
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -28,6 +29,7 @@ const navLinks = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: Home },
   { href: '/admin/dashboard/posts', label: 'Posts', icon: FileText },
   { href: '/admin/dashboard/categories', label: 'Categories', icon: Tags },
+  { href: '/admin/dashboard/media', label: 'Media', icon: ImageIcon },
 ];
 
 async function SignOutButton() {
@@ -53,7 +55,7 @@ export default async function DashboardLayout({
 }) {
     const session = await getSession();
     if (!session) {
-        redirect('/admin');
+        redirect('/admin/login');
     }
 
   return (

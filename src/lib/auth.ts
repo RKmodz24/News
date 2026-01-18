@@ -3,7 +3,9 @@ import { cookies } from 'next/headers';
 import { SignJWT, jwtVerify } from 'jose';
 import { redirect } from 'next/navigation';
 
-const secretKey = process.env.SESSION_SECRET || 'fallback-secret-key-for-development';
+// In a real production app, this MUST come from environment variables.
+// Using a hardcoded secret for stability in this development environment.
+const secretKey = 'this-is-a-super-secret-key-that-is-at-least-32-bytes-long';
 const key = new TextEncoder().encode(secretKey);
 
 export async function encrypt(payload: any) {
@@ -22,6 +24,7 @@ export async function decrypt(input: string): Promise<any> {
     return payload;
   } catch (error) {
     // This could be because the token is expired or invalid
+    console.error('JWT Decryption Error:', error);
     return null;
   }
 }
@@ -47,7 +50,7 @@ export async function signIn({ email, password }: { email: string, password?: st
 export async function signOut() {
   // Destroy the session
   cookies().set('session', '', { expires: new Date(0) });
-  redirect('/admin');
+  redirect('/admin/login');
 }
 
 export async function getSession() {

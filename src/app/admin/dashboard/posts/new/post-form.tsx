@@ -91,7 +91,7 @@ export default function PostForm({ categories, post }: PostFormProps) {
         </div>
         <div>
           <Label htmlFor="content">Content (Rich Text Editor)</Label>
-          <Textarea id="content" {...register('content')} rows={15} placeholder="Use HTML for formatting." />
+          <Textarea id="content" {...register('content')} rows={25} placeholder="Use HTML for formatting." />
           <p className="text-sm text-muted-foreground mt-1">A proper rich text editor (e.g., TipTap) can be integrated here.</p>
           {errors.content && <p className="text-destructive text-sm mt-1">{errors.content.message}</p>}
         </div>
