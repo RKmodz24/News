@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "sarkari-yojana",
+      "description": "An image representing a government scheme document.",
+      "imageUrl": "https://images.unsplash.com/photo-1743193143977-bc57e2c100ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3Zlcm5tZW50JTIwZG9jdW1lbnR8ZW58MHx8fHwxNzY4NzA3MTM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "government document"
+    },
+    {
+      "id": "online-form",
+      "description": "An image of a person filling out an online form on a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1762151662378-f40e20901824?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsYXB0b3AlMjBmb3JtfGVufDB8fHx8MTc2ODcwNzEzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laptop form"
+    },
+    {
+      "id": "results-admit-card",
+      "description": "An image showing a student looking at an exam result on a screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1560785496-321917f24016?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxleGFtJTIwcmVzdWx0fGVufDB8fHx8MTc2ODcwNzEzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "exam result"
+    },
+    {
+      "id": "tech-tips",
+      "description": "An abstract image with tech-related graphics like circuits and gears.",
+      "imageUrl": "https://images.unsplash.com/photo-1557264337-e8a93017fe92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMHRlY2h8ZW58MHx8fHwxNzY4NjUyNjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract tech"
+    },
+    {
+      "id": "mobile-internet",
+      "description": "An image of a smartphone connecting to a Wi-Fi signal.",
+      "imageUrl": "https://images.unsplash.com/photo-1561474119-1b76f3a79816?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwd2lmaXxlbnwwfHx8fDE3Njg3MDcxMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartphone wifi"
+    },
+    {
+      "id": "online-earning",
+      "description": "An image of a person working on a laptop with charts and graphs in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1712904322187-be0476abd355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGFwdG9wJTIwZ3JhcGhzfGVufDB8fHx8MTc2ODcwNzEzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laptop graphs"
+    },
+    {
+      "id": "generic-post-1",
+      "description": "A generic placeholder for a blog post.",
+      "imageUrl": "https://images.unsplash.com/photo-1620121692029-d088224ddc74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY4NjE0NTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract background"
+    },
+    {
+      "id": "generic-post-2",
+      "description": "Another generic placeholder for a blog post.",
+      "imageUrl": "https://images.unsplash.com/photo-1610552050890-fe99536c2615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuYXR1cmUlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzY4NjYzMzQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature landscape"
+    },
+    {
+      "id": "generic-post-3",
+      "description": "A third generic placeholder for a blog post.",
+      "imageUrl": "https://images.unsplash.com/photo-1651103719942-4d9804f46676?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaXR5JTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2ODYxNzYyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city architecture"
+    }
+  ]
 }
